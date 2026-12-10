@@ -1,0 +1,18 @@
+# PostgreSQL local para a base fictícia.
+# Uso: docker compose up -d
+services:
+  postgres:
+    image: postgres:16
+    container_name: hospital_ficticio
+    environment:
+      POSTGRES_DB: hospital_ficticio
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: portfolio   # só para uso local
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./:/projeto
+    working_dir: /projeto
+volumes:
+  pgdata:
